@@ -15,16 +15,18 @@ const hpp = require('hpp');
 // LOAD ENVIRONMENT VARIABLES
 // ==========================================
 // The backend's .env file is stored alongside this entry point.
-const envPath = path.resolve(__dirname, '.env');
-console.log(`📁 Loading .env from: ${envPath}`);
-const result = dotenv.config({ path: envPath });
+// const envPath = path.resolve(__dirname, '.env');
+// console.log(`📁 Loading .env from: ${envPath}`);
+const result = dotenv.config(
+  // { path: envPath }
+);
 
-if (result.error) {
-  console.error(`❌ Failed to load .env file: ${result.error.message}`);
-  console.error('📌 Create a .env file in the project root directory');
-  console.error('📌 Use .env.example as a template');
-  process.exit(1);
-}
+// if (result.error) {
+//   console.error(`❌ Failed to load .env file: ${result.error.message}`);
+//   console.error('📌 Create a .env file in the project root directory');
+//   console.error('📌 Use .env.example as a template');
+//   process.exit(1);
+// }
 
 console.log(`✅ Environment loaded successfully`);
 console.log(`ℹ️  NODE_ENV=${process.env.NODE_ENV || 'development'}`);
